@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	  <TargetFrameworks>$(NetCoreAppMinimum);net8.0;$(NetFrameworkMinimum)</TargetFrameworks>
+	  <EnableDefaultItems>true</EnableDefaultItems>
+	  <Nullable>enable</Nullable>
+	  <IsPackable>true</IsPackable>
+	  <GenerateDocumentationFile>True</GenerateDocumentationFile>
+	  <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Forgelum.Pathfinder.Core\Forgelum.Pathfinder.Core.csproj" />
+  </ItemGroup>
+
+	<PropertyGroup>
+		<PackageId>Forgelum.Pathfinder.Extension</PackageId>
+		<Version>0.1.0-rc1</Version>
+		<Authors>I.Miller</Authors>
+		<Company>Forgelum</Company>
+		<Product>Pathfinder.Extension</Product>
+		<Description>Библиотека расширений навигации для десктопных приложений.</Description>
+		<PackageTags>forgelum;pathfinder;extension;navigation;</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+		<Copyright>© 2025 Forgelum</Copyright>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+
+</Project>
