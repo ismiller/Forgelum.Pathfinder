@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>Forgelum.Pathfinder.WinUI</RootNamespace>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+	  <WindowsPackageType>None</WindowsPackageType>
+	  <OutputType>Library</OutputType>
+	  <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+	  <EnablePreviewMsixTooling>true</EnablePreviewMsixTooling>
+	  <GenerateLibraryLayout>true</GenerateLibraryLayout>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.14.8" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4188" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.250513003" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Forgelum.Pathfinder.Core\Forgelum.Pathfinder.Core.csproj" />
+  </ItemGroup>
+
+	<PropertyGroup>
+		<PackageId>Forgelum.Pathfinder.WinUI</PackageId>
+		<Version>0.1.0-rc1</Version>
+		<Authors>I.Miller</Authors>
+		<Company>Forgelum</Company>
+		<Product>Pathfinder.WinUI</Product>
+		<Description>Библиотека навигации для приложений winui</Description>
+		<PackageTags>forgelum;pathfinder;winui;navigation;</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+		<Copyright>© 2025 Forgelum</Copyright>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+	</PropertyGroup>
+  
+</Project>

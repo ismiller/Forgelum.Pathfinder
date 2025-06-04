@@ -14,6 +14,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4ED4F6EA-FFE4-4DB3-B276-01AA69A91333}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Forgelum.Pathfinder.WinUI", "src\Forgelum.Pathfinder.WinUI\Forgelum.Pathfinder.WinUI.csproj", "{407FA996-8A30-48AA-806F-5E6B6746CB40}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Forgelum.Pathfinder.Core.Tests", "test\Forgelum.Pathfinder.Core.Tests\Forgelum.Pathfinder.Core.Tests.csproj", "{325D37F0-F7CA-C913-D36E-CD16A818947C}"
 EndProject
 Global
@@ -38,6 +40,18 @@ Global
 		{9D0C9D01-E3F7-41BA-885D-F87812515AA6}.Release|x64.Build.0 = Release|Any CPU
 		{9D0C9D01-E3F7-41BA-885D-F87812515AA6}.Release|x86.ActiveCfg = Release|Any CPU
 		{9D0C9D01-E3F7-41BA-885D-F87812515AA6}.Release|x86.Build.0 = Release|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Debug|x64.Build.0 = Debug|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Debug|x86.Build.0 = Debug|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Release|Any CPU.Build.0 = Release|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Release|x64.ActiveCfg = Release|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Release|x64.Build.0 = Release|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Release|x86.ActiveCfg = Release|Any CPU
+		{407FA996-8A30-48AA-806F-5E6B6746CB40}.Release|x86.Build.0 = Release|Any CPU
 		{325D37F0-F7CA-C913-D36E-CD16A818947C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{325D37F0-F7CA-C913-D36E-CD16A818947C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{325D37F0-F7CA-C913-D36E-CD16A818947C}.Debug|x64.ActiveCfg = Debug|Any CPU
