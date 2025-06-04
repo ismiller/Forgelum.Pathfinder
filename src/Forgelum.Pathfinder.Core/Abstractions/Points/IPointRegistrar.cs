@@ -1,16 +1,15 @@
-﻿namespace Forgelum.Pathfinder.Core.Abstractions.Points;
+﻿using Forgelum.Pathfinder.Core.Abstractions.Components;
+using System;
+
+namespace Forgelum.Pathfinder.Core.Abstractions.Points;
 
 public interface IPointRegistrar
 {
-    IPointBlank AsScoped();
+    IPointRegistrar SetFrameOptions(IFrameOptions options);
 
-    IPointBlank AsSingleton();
+    IPointRegistrar SetView(Type viewType);
 
-    IPointBlank AsTransient();
+    IPointRegistrar SetViewModel(Type viewModelType, Action<IViewModelRegistrar> viewModelRegistrar);
 
-    IPointBlank AsKeyedScoped(string key);
-
-    IPointBlank AsKeyedSingleton(string key);
-
-    IPointBlank AsKeyedTransient(string key);
+    IPointRegistrar AsStartup();
 }

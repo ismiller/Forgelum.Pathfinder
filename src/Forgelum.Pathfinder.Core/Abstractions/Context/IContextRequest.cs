@@ -1,8 +1,10 @@
-﻿namespace Forgelum.Pathfinder.Core.Abstractions.Context;
+﻿using Forgelum.Pathfinder.Core.Components;
+
+namespace Forgelum.Pathfinder.Core.Abstractions.Context;
 
 public interface IContextRequest
 {
-    string ContextKey { get; }
+    ContextKey RequiredContextKey { get; }
 
     bool IsRequiredSpecifiedContext { get; }
 

@@ -10,4 +10,6 @@ public interface IPointExecuteRequest
     IViewModelContainer ViewModelContainer { get; }
 
     IFrameOptions Options { get; }
+
+    INavigationMessage? Message { get; }
 }

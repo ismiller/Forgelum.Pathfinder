@@ -1,5 +1,4 @@
-﻿using Forgelum.Pathfinder.Core.Abstractions.Displays;
-using Forgelum.Pathfinder.Core.Events;
+﻿using Forgelum.Pathfinder.Core.Events;
 using System;
 
 namespace Forgelum.Pathfinder.Core.Abstractions;

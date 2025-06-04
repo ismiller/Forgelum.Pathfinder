@@ -1,6 +1,3 @@
 ﻿namespace Forgelum.Pathfinder.Core.Abstractions.Components;
 
-public interface IFrameOptions
-{
-
-}
+public interface IFrameOptions { }

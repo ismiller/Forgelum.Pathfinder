@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Forgelum.Pathfinder.Core.Abstractions.Displays;
+namespace Forgelum.Pathfinder.Core.Abstractions;
 
 public interface INavigationMessage
 {

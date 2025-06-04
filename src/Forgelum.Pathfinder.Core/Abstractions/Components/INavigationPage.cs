@@ -2,6 +2,4 @@
 
 namespace Forgelum.Pathfinder.Core.Abstractions.Components;
 
-public interface INavigationPage : IDisposable
-{
-}
+public interface INavigationPage : IDisposable { }
