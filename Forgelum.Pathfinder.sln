@@ -18,6 +18,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Forgelum.Pathfinder.WinUI",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Forgelum.Pathfinder.Core.Tests", "test\Forgelum.Pathfinder.Core.Tests\Forgelum.Pathfinder.Core.Tests.csproj", "{325D37F0-F7CA-C913-D36E-CD16A818947C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Forgelum.Pathfinder.WinUI.Hosting", "src\Forgelum.Pathfinder.WinUI.Hosting\Forgelum.Pathfinder.WinUI.Hosting.csproj", "{A0052A85-348F-43DC-A63F-86F467598DAF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -64,12 +66,26 @@ Global
 		{325D37F0-F7CA-C913-D36E-CD16A818947C}.Release|x64.Build.0 = Release|Any CPU
 		{325D37F0-F7CA-C913-D36E-CD16A818947C}.Release|x86.ActiveCfg = Release|Any CPU
 		{325D37F0-F7CA-C913-D36E-CD16A818947C}.Release|x86.Build.0 = Release|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Debug|x64.Build.0 = Debug|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Debug|x86.Build.0 = Debug|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Release|x64.ActiveCfg = Release|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Release|x64.Build.0 = Release|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Release|x86.ActiveCfg = Release|Any CPU
+		{A0052A85-348F-43DC-A63F-86F467598DAF}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{9D0C9D01-E3F7-41BA-885D-F87812515AA6} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{407FA996-8A30-48AA-806F-5E6B6746CB40} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{325D37F0-F7CA-C913-D36E-CD16A818947C} = {4ED4F6EA-FFE4-4DB3-B276-01AA69A91333}
+		{A0052A85-348F-43DC-A63F-86F467598DAF} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
