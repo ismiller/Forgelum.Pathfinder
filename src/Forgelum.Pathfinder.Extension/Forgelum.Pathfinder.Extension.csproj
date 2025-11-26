@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-	  <TargetFrameworks>$(NetCoreAppMinimum);net8.0;$(NetFrameworkMinimum)</TargetFrameworks>
+	  <TargetFrameworks>$(NetCoreAppMinimum);net9.0;$(NetFrameworkMinimum)</TargetFrameworks>
 	  <EnableDefaultItems>true</EnableDefaultItems>
 	  <Nullable>enable</Nullable>
 	  <IsPackable>true</IsPackable>
@@ -15,7 +15,7 @@
 
 	<PropertyGroup>
 		<PackageId>Forgelum.Pathfinder.Extension</PackageId>
-		<Version>0.1.0-rc1</Version>
+		<Version>0.1.0-rc3</Version>
 		<Authors>I.Miller</Authors>
 		<Company>Forgelum</Company>
 		<Product>Pathfinder.Extension</Product>

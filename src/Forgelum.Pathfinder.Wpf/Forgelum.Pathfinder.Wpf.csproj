@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+	  <OutputType>Library</OutputType>
+	  <GenerateLibraryLayout>true</GenerateLibraryLayout>
+  </PropertyGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="Microsoft.Extensions.Options" Version="9.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <ProjectReference Include="..\Forgelum.Pathfinder.Core\Forgelum.Pathfinder.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+	  <PackageId>Forgelum.Pathfinder.Wpf</PackageId>
+	  <Version>0.1.0-rc4</Version>
+	  <Authors>I.Miller</Authors>
+	  <Company>Forgelum</Company>
+	  <Product>Pathfinder.Wpf</Product>
+	  <Description>Библиотека навигации для приложений wpf</Description>
+	  <PackageTags>forgelum;pathfinder;wpf;navigation;</PackageTags>
+	  <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+	  <Copyright>© 2025 Forgelum</Copyright>
+	  <IncludeSymbols>true</IncludeSymbols>
+	  <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+</Project>
