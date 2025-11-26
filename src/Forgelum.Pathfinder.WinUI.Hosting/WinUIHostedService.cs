@@ -4,6 +4,7 @@ using Forgelum.Pathfinder.Core.Exceptions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml;
 using System;
 using System.Linq;
 using System.Threading;
@@ -12,7 +13,7 @@ using System.Threading.Tasks;
 namespace Forgelum.Pathfinder.WinUI.Hosting;
 
 public class WinUIHostedService<TApplication> : IHostedService, IDisposable
-    where TApplication : Microsoft.UI.Xaml.Application, new()
+    where TApplication : Application, new()
 {
     private readonly IHostApplicationLifetime _hostApplicationLifetime;
     private readonly INavigationManager _navigationManager;
@@ -49,7 +50,7 @@ public class WinUIHostedService<TApplication> : IHostedService, IDisposable
 
     private void AppStart()
     {
-		Microsoft.UI.Xaml.Application.Start((p) => {
+		Application.Start((p) => {
             try
             {
                 var context = new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread());

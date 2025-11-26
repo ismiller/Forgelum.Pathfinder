@@ -6,6 +6,7 @@ using Forgelum.Pathfinder.WinUI.Options;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using Microsoft.UI.Xaml;
 using System;
 
 namespace Forgelum.Pathfinder.WinUI.Hosting;
@@ -13,7 +14,7 @@ namespace Forgelum.Pathfinder.WinUI.Hosting;
 public static class HostingHostBuilderExtensions
 {
     public static IHostBuilder UseWinUIApp<TApplication>(this IHostBuilder hostBuilder)
-        where TApplication : Microsoft.UI.Xaml.Application, new()
+        where TApplication : Application, new()
     {
         return hostBuilder.ConfigureServices((context, services) =>
         {

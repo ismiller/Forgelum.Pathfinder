@@ -12,7 +12,7 @@ public class PathfinderPage : Page, INavigationPage, IDisposable
 {
     private readonly IViewObserver _observer;
     private readonly IViewObserverCaller _observerCaller;
-    private INavigatable _viewModel;
+    private INavigatable? _viewModel;
 
     protected PathfinderPage()
     {
@@ -25,7 +25,7 @@ public class PathfinderPage : Page, INavigationPage, IDisposable
         Unloaded += AstrolabePage_OnUnloaded;
     }
 
-    private INavigatable ViewModel
+    private INavigatable? ViewModel
     {
         get => _viewModel;
         set

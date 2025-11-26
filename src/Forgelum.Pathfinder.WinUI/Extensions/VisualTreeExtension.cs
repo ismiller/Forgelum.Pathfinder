@@ -11,10 +11,10 @@ internal static class VisualTreeExtension
     {
         if (parent is null)
         {
-            return Enumerable.Empty<T>();
+            return [];
         }
 
-        List<T> resultFoundChildren = new();
+        List<T> resultFoundChildren = [];
 
         int childrenCount = VisualTreeHelper.GetChildrenCount(parent);
 

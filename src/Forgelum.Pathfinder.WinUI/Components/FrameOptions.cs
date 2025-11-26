@@ -7,15 +7,15 @@ namespace Forgelum.Pathfinder.WinUI.Components;
 
 public class FrameOptions : IFrameOptions
 {
-    private Type _transitionIfoType;
-    private FrameNavigationOptions _optionsInstance;
+    private readonly Type _transitionIfoType;
+
+    private FrameNavigationOptions? _optionsInstance;
 
     public FrameNavigationOptions Options
     {
         get
         {
-            if (_optionsInstance is null)
-                _optionsInstance = new FrameNavigationOptions()
+            _optionsInstance ??= new FrameNavigationOptions()
                 {
                     TransitionInfoOverride = Instance(),
                     IsNavigationStackEnabled = false
@@ -43,10 +43,10 @@ public class FrameOptions : IFrameOptions
 
     private NavigationTransitionInfo Instance()
     {
-        object instance = Activator.CreateInstance(_transitionIfoType);
+        object? instance = Activator.CreateInstance(_transitionIfoType);
         ArgumentNullException.ThrowIfNull(instance, nameof(instance));
 
-        NavigationTransitionInfo info = instance as NavigationTransitionInfo;
+        NavigationTransitionInfo? info = instance as NavigationTransitionInfo;
         ArgumentNullException.ThrowIfNull(info, nameof(info));
 
         return info;

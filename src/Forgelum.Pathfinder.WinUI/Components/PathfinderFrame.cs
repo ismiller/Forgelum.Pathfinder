@@ -23,7 +23,7 @@ public class PathfinderFrame : Frame, INavigationFrame
         set => SetValue(ContextKeyProperty, value);
     }
 
-    public event EventHandler FrameUnloaded;
+    public event EventHandler? FrameUnloaded;
 
     public PathfinderFrame() : base()
     {
@@ -54,7 +54,7 @@ public class PathfinderFrame : Frame, INavigationFrame
     }
 
     /// <inheritdoc />
-    public INavigationFrame FindNestedFrame(string contextKey) =>
+    public INavigationFrame? FindNestedFrame(string contextKey) =>
         this.FindChildren<PathfinderFrame>()
             .FirstOrDefault(c => c.ContextKey == contextKey);
 }
