@@ -14,7 +14,7 @@ PROJECTS=$(dotnet sln "$SOLUTION" list | grep '\.csproj$')
 
 # Обработка каждого проекта
 for PROJECT in $PROJECTS; do
-  echo "▶ Сборка NuGet-пакета для $PROJECT..."
+  echo "Сборка NuGet-пакета для $PROJECT..."
   dotnet build "$PROJECT"
   dotnet pack "$PROJECT" \
     -c "$CONFIGURATION" \
@@ -24,10 +24,10 @@ for PROJECT in $PROJECTS; do
     -p:GeneratePackageOnBuild=false
 
   if [ $? -ne 0 ]; then
-    echo "❌ Ошибка при сборке $PROJECT"
+    echo "Ошибка при сборке $PROJECT"
     exit 1
   fi
 done
 
 echo ""
-echo "✅ Все пакеты собраны в каталоге '$PUBLISH_DIR'"
+echo "Все пакеты собраны в каталоге '$PUBLISH_DIR'"
