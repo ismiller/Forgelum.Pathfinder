@@ -38,13 +38,63 @@ public class PathfinderFrame : Frame, INavigationFrame
     /// <inheritdoc />
     public IMoveToPointResult ExecuteNavigation(Type viewType, IViewModelContainer container, IFrameOptions options)
     {
+        FrameOptions frameOptions = options as FrameOptions ?? FrameOptions.CreateDefault();
+
+        if (frameOptions.OpenInNewWindow)
+        {
+            return OpenInNewWindow(viewType, container, frameOptions);
+        }
+
+        return NavigateInFrame(viewType, container);
+    }
+
+    /// <inheritdoc />
+    public INavigationFrame? FindNestedFrame(string contextKey) =>
+        this.FindChildren<PathfinderFrame>()
+            .FirstOrDefault(c => c.ContextKey == contextKey);
+
+    private IMoveToPointResult OpenInNewWindow(Type viewType, IViewModelContainer container, FrameOptions options)
+    {
+        // NOTE: Создаем отдельное окно и новый навигационный фрейм, чтобы повторно использовать стандартный пайплайн навигации
+        // NOTE: и корректно передать контейнер модели представления без вмешательства в контекст текущего окна.
+        PathfinderFrame frame = new()
+        {
+            ContextKey = ContextKey
+        };
+
+        Window window = new()
+        {
+            Content = frame
+        };
+
+        Window? owner = Window.GetWindow(this);
+        if (owner is not null)
+        {
+            window.Owner = owner;
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            window.Width = owner.Width;
+            window.Height = owner.Height;
+            window.MinWidth = owner.MinWidth;
+            window.MinHeight = owner.MinHeight;
+            window.Title = owner.Title;
+        }
+
+        options.ConfigureWindow?.Invoke(window);
+        window.Show();
+
+        return frame.ExecuteNavigation(viewType, container, FrameOptions.CreateDefault());
+    }
+
+    private IMoveToPointResult NavigateInFrame(Type viewType, IViewModelContainer container)
+    {
         object? view = Activator.CreateInstance(viewType);
 
         ArgumentNullException.ThrowIfNull(view, nameof(view));
 
-        PathfinderPage? page = view as PathfinderPage;
-        if (page is not null)
+        if (view is PathfinderPage page)
+        {
             NavigationService.Navigated += page.OnInternaNavigatedTo;
+        }
 
         bool isSuccess = NavigationService.Navigate(view, container);
 
@@ -53,9 +103,4 @@ public class PathfinderFrame : Frame, INavigationFrame
             IsSuccess = isSuccess
         };
     }
-
-    /// <inheritdoc />
-    public INavigationFrame? FindNestedFrame(string contextKey) =>
-        this.FindChildren<PathfinderFrame>()
-            .FirstOrDefault(c => c.ContextKey == contextKey);
 }

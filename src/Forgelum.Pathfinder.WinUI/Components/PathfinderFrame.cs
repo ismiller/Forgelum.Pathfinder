@@ -39,13 +39,44 @@ public class PathfinderFrame : Frame, INavigationFrame
     /// <inheritdoc />
     public IMoveToPointResult ExecuteNavigation(Type viewType, IViewModelContainer container, IFrameOptions options)
     {
-        FrameOptions defaultOptions = FrameOptions.CreateDefault();
-        if (options is FrameOptions frameOptions)
+        FrameOptions frameOptions = options as FrameOptions ?? FrameOptions.CreateDefault();
+
+        if (frameOptions.OpenInNewWindow)
         {
-            defaultOptions = frameOptions;
+            return OpenInNewWindow(viewType, container, frameOptions);
         }
 
-        bool isSuccess = NavigateToType(viewType, container, defaultOptions.Options);
+        return NavigateInFrame(viewType, container, frameOptions);
+    }
+
+    /// <inheritdoc />
+    public INavigationFrame? FindNestedFrame(string contextKey) =>
+        this.FindChildren<PathfinderFrame>()
+            .FirstOrDefault(c => c.ContextKey == contextKey);
+
+    private IMoveToPointResult OpenInNewWindow(Type viewType, IViewModelContainer container, FrameOptions options)
+    {
+        // NOTE: Создаем отдельное окно и новый навигационный фрейм, чтобы повторно использовать стандартный механизм NavigateToType
+        // NOTE: и корректно применить параметры навигации, не затрагивая состояние текущего окна.
+        var window = new Window();
+        var rootFrame = new PathfinderFrame
+        {
+            ContextKey = ContextKey
+        };
+
+        window.Content = rootFrame;
+
+        ApplyWindowDefaults(window);
+        options.ConfigureWindow?.Invoke(window);
+
+        window.Activate();
+
+        return rootFrame.ExecuteNavigation(viewType, container, FrameOptions.CreateDefault());
+    }
+
+    private IMoveToPointResult NavigateInFrame(Type viewType, IViewModelContainer container, FrameOptions options)
+    {
+        bool isSuccess = NavigateToType(viewType, container, options.Options);
 
         return new MoveToPointResult
         {
@@ -53,8 +84,18 @@ public class PathfinderFrame : Frame, INavigationFrame
         };
     }
 
-    /// <inheritdoc />
-    public INavigationFrame? FindNestedFrame(string contextKey) =>
-        this.FindChildren<PathfinderFrame>()
-            .FirstOrDefault(c => c.ContextKey == contextKey);
+    private void ApplyWindowDefaults(Window window)
+    {
+        // NOTE: Размер окна подбираем по текущему XamlRoot, а если он недоступен, используем безопасный размер по умолчанию.
+        double fallbackWidth = 800;
+        double fallbackHeight = 600;
+        double width = XamlRoot?.Size.Width ?? fallbackWidth;
+        double height = XamlRoot?.Size.Height ?? fallbackHeight;
+
+        int targetWidth = (int)Math.Max(width, fallbackWidth);
+        int targetHeight = (int)Math.Max(height, fallbackHeight);
+
+        window.AppWindow.MoveAndResize(new Windows.Graphics.RectInt32(100, 100, targetWidth, targetHeight));
+        window.Title = window.Title ?? string.Empty;
+    }
 }

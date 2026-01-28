@@ -1,4 +1,5 @@
 ﻿using Forgelum.Pathfinder.Core.Abstractions.Components;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
 using System;
@@ -10,6 +11,10 @@ public class FrameOptions : IFrameOptions
     private readonly Type _transitionIfoType;
 
     private FrameNavigationOptions? _optionsInstance;
+
+    public bool OpenInNewWindow { get; private set; }
+
+    public Action<Window>? ConfigureWindow { get; private set; }
 
     public FrameNavigationOptions Options
     {
@@ -39,6 +44,14 @@ public class FrameOptions : IFrameOptions
         where TTransitionInfo : NavigationTransitionInfo
     {
         return new FrameOptions(typeof(TTransitionInfo));
+    }
+
+    public FrameOptions EnableNewWindow(Action<Window>? configureWindow = null)
+    {
+        OpenInNewWindow = true;
+        ConfigureWindow = configureWindow;
+
+        return this;
     }
 
     private NavigationTransitionInfo Instance()
