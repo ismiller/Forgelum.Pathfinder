@@ -1,0 +1,13 @@
+﻿using Microsoft.Extensions.Options;
+
+namespace Forgelum.Pathfinder.WinUI.Options;
+
+public class WindowOptions : IOptions<WindowOptions>
+{
+    public string Title { get; set; }
+    public int Width { get; set; }
+    public int Height { get; set; }
+    public bool ExtendsContentIntoTitleBar { get; set; }
+
+    public WindowOptions Value => this;
+}
