@@ -1,0 +1,8 @@
+﻿<Application x:Class="Forgelum.Pathfinder.Wpf.Example.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Forgelum.Pathfinder.Wpf.Example">
+    <Application.Resources>
+         
+    </Application.Resources>
+</Application>

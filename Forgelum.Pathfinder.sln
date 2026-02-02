@@ -27,6 +27,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Forgelum.Pathfinder.Wpf", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Forgelum.Pathfinder.Wpf.Hosting", "src\Forgelum.Pathfinder.Wpf.Hosting\Forgelum.Pathfinder.Wpf.Hosting.csproj", "{22C8B83D-C305-4DB3-82A8-78B3B9D8BFC8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Forgelum.Pathfinder.Wpf.Example", "example\Forgelum.Pathfinder.Wpf.Example\Forgelum.Pathfinder.Wpf.Example.csproj", "{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "example", "example", "{8FFDE679-2178-4A3B-BF41-8F16A907E06E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -121,6 +125,18 @@ Global
 		{22C8B83D-C305-4DB3-82A8-78B3B9D8BFC8}.Release|x64.Build.0 = Release|Any CPU
 		{22C8B83D-C305-4DB3-82A8-78B3B9D8BFC8}.Release|x86.ActiveCfg = Release|Any CPU
 		{22C8B83D-C305-4DB3-82A8-78B3B9D8BFC8}.Release|x86.Build.0 = Release|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Debug|x64.Build.0 = Debug|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Debug|x86.Build.0 = Debug|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Release|x64.ActiveCfg = Release|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Release|x64.Build.0 = Release|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Release|x86.ActiveCfg = Release|Any CPU
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -133,6 +149,7 @@ Global
 		{0FB1F9DD-EE07-4E1A-98E2-435035A1593C} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{0811C1EB-8764-486C-A6AE-A26DA2B487BF} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{22C8B83D-C305-4DB3-82A8-78B3B9D8BFC8} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{91D87BC2-75E8-4549-9DCF-7F62CC9CDCB0} = {8FFDE679-2178-4A3B-BF41-8F16A907E06E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {913322BE-9809-450B-9271-B250F2EA0E9E}
