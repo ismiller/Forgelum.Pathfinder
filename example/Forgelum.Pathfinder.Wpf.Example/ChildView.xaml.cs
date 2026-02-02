@@ -9,4 +9,10 @@ public sealed partial class ChildView : PathfinderPage
     {
         InitializeComponent();
     }
+
+    private void Button_Click(object sender, System.Windows.RoutedEventArgs e)
+    {
+        if (ViewModel is ChildPresenter presenter)
+            presenter.CloseWindow();
+    }
 }

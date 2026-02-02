@@ -1,6 +1,5 @@
 ﻿#if DISABLE_XAML_GENERATED_MAIN
 
-using Forgelum.MonkeyTask.Presentation.Presentation;
 using Forgelum.Pathfinder.Wpf.Hosting;
 using Forgelum.Pathfinder.Wpf.Extensions;
 using Microsoft.Extensions.Hosting;
@@ -42,7 +41,7 @@ public static class Program
                                     .SetViewModel(typeof(ShelPresenter), registrar => registrar.AsSingleton());
                         });
 
-                routeMapBuilder.InWindow(o =>
+                routeMapBuilder.InWindow(Constants.SubWindowKey, o =>
                     {
                         o.ExtendsContentIntoTitleBar = false;
                         o.Height = 200;

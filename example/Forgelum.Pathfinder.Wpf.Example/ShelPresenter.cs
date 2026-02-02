@@ -2,7 +2,7 @@
 using Forgelum.Pathfinder.Core.Abstractions;
 using Forgelum.Pathfinder.Core.Abstractions.Components;
 
-namespace Forgelum.MonkeyTask.Presentation.Presentation;
+namespace Forgelum.Pathfinder.Wpf.Example;
 
 public class ShelPresenter : INavigatable
 {

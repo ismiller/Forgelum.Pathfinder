@@ -9,6 +9,6 @@
     xmlns:local="clr-namespace:Forgelum.Pathfinder.Wpf.Example"
     mc:Ignorable="d">
 
-    <TextBlock>CHILD!</TextBlock>
+    <Button Click="Button_Click">CloseWindow</Button>
 
 </pathfinder:PathfinderPage>

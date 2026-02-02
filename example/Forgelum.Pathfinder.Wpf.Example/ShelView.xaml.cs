@@ -1,6 +1,4 @@
-﻿using Forgelum.MonkeyTask.Presentation.Presentation;
-using Forgelum.Pathfinder.Wpf.Components;
-
+﻿using Forgelum.Pathfinder.Wpf.Components;
 
 namespace Forgelum.Pathfinder.Wpf.Example;
 
