@@ -18,7 +18,7 @@
 
   <PropertyGroup>
 	  <PackageId>Forgelum.Pathfinder.Wpf.Hosting</PackageId>
-	  <Version>0.1.0-rc8</Version>
+	  <Version>0.1.0-rc9</Version>
 	  <Authors>I.Miller</Authors>
 	  <Company>Forgelum</Company>
 	  <Product>Pathfinder.Wpf</Product>
