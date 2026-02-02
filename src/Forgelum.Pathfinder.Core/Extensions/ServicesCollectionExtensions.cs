@@ -6,6 +6,7 @@ using Forgelum.Pathfinder.Core.Points.Builders;
 using Forgelum.Pathfinder.Core.Points;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.Collections.Generic;
 
 namespace Forgelum.Pathfinder.Core.Extensions;
 
@@ -22,18 +23,21 @@ public static class ServicesCollectionExtensions
             .AddSingleton<IContextProvider, ContextProvider>();
     }
 
-    public static IServiceCollection AddEndpoints(this IServiceCollection services, Action<IPointMapBuilder> endpointBuilder)
+    public static IServiceCollection AddEndpoints(this IServiceCollection services, Action<IWindowBinder> endpointBuilder)
     {
         return services
-            .AddSingleton(BuildEndpoints(services, endpointBuilder))
-            .AddTransient<IPointProvider, PointProvider>();
+            .RegisterEndpoints(endpointBuilder)
+            .AddSingleton<IPointProvider, PointProvider>();
     }
 
-    private static IPointMap BuildEndpoints(IServiceCollection services, Action<IPointMapBuilder> endpointBuilder)
+    private static IServiceCollection RegisterEndpoints(this IServiceCollection services, Action<IWindowBinder> endpointBuilder)
     {
-        IPointMapBuilder currentEndpointBuilder = new PointMapBuilder();
-        endpointBuilder.Invoke(currentEndpointBuilder);
+        IWindowBinder binder = new WindowBinder();
+        endpointBuilder.Invoke(binder);
 
-        return (currentEndpointBuilder as IBuild<IServiceCollection, IPointMap>)!.Build(services);
+        foreach(IPointMap map in (binder as IBuild<IServiceCollection, IEnumerable<IPointMap>>)!.Build(services))
+            services.AddSingleton(map);
+
+        return services;
     }
 }

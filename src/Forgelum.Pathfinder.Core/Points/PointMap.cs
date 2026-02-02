@@ -2,14 +2,22 @@
 using System.Collections;
 using System.Collections.Generic;
 using Forgelum.Pathfinder.Core.Abstractions.Points;
+using Forgelum.Pathfinder.Core.Components;
 
 namespace Forgelum.Pathfinder.Core.Points;
 
 internal sealed class PointMap : IPointMap
 {
     private readonly Dictionary<string, IPoint> _endpoints;
+    private readonly Key _scopeKey;
 
-    public PointMap() => _endpoints = [];
+    public PointMap(Key scope)
+    {
+        _endpoints = [];
+        _scopeKey = scope;
+    }
+
+    public Key ScopeKey => _scopeKey;
 
     /// <inheritdoc />
     public IEnumerator<IPoint> GetEnumerator()

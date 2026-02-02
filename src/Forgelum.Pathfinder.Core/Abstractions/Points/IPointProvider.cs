@@ -1,6 +1,9 @@
-﻿namespace Forgelum.Pathfinder.Core.Abstractions.Points;
+﻿using Forgelum.Pathfinder.Core.Points.Models;
+
+namespace Forgelum.Pathfinder.Core.Abstractions.Points;
 
 public interface IPointProvider
 {
-    IPoint? GetPoint(IPointRequest request);
+    PointScope? GetPoint(IPointRequest request);
+    PointScope GetStartupPoint();
 }

@@ -7,7 +7,7 @@ public class ContextKeyTest
     [Fact]
     public void DefaultValue_Set()
     {
-        ContextKey key = new();
+        Key key = new();
 
         string keyString = key;
 
@@ -22,7 +22,7 @@ public class ContextKeyTest
     {
         string value = Guid.NewGuid().ToString("N");
         
-        ContextKey key = value;
+        Key key = value;
         string keyString = key;
 
         Assert.False(key.IsEmpty);
@@ -40,7 +40,7 @@ public class ContextKeyTest
     {
         Assert.ThrowsAny<ArgumentException>(() =>
         {
-            ContextKey key = value;
+            Key key = value;
         });
     }
 }

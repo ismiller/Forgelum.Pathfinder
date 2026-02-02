@@ -14,7 +14,7 @@ namespace Forgelum.Pathfinder.WinUI.Components;
 public class PathfinderFrame : Frame, INavigationFrame
 {
     public static DependencyProperty ContextKeyProperty = DependencyPropertyCreator
-        .Register<string, PathfinderFrame>(nameof(ContextKey), new ContextKey());
+        .Register<string, PathfinderFrame>(nameof(ContextKey), new Key());
 
     /// <inheritdoc />
     public string ContextKey

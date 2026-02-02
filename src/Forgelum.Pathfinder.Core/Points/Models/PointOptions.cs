@@ -8,10 +8,10 @@ namespace Forgelum.Pathfinder.Core.Points.Models;
 public class PointOptions : IPointOptions 
 {
     /// <inheritdoc />
-    public bool IsStrartupPoint { get; set; }
+    public bool IsStartupPoint { get; set; }
     
     /// <inheritdoc />
-    public ContextKey RequiredContextKey { get; set; }
+    public Key RequiredContextKey { get; set; }
     
     /// <inheritdoc />
     public IFrameOptions? FrameOptions { get; set; }

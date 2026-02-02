@@ -5,9 +5,9 @@ namespace Forgelum.Pathfinder.Core.Abstractions.Points;
 
 public interface IPointOptions
 {
-    bool IsStrartupPoint { get; }
+    bool IsStartupPoint { get; }
 
-    public ContextKey RequiredContextKey { get; }
+    public Key RequiredContextKey { get; }
 
     public IFrameOptions? FrameOptions { get; }
 

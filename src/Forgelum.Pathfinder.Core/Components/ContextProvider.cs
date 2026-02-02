@@ -8,29 +8,33 @@ namespace Forgelum.Pathfinder.Core.Components;
 public class ContextProvider : IContextProvider
 {
     private readonly IRouteContextResolver _resolver;
-    private readonly ILazy<IWindow> _window;
+    private readonly IWindowProvider _windowProvider;
 
-    public ContextProvider(IRouteContextResolver resolver, ILazy<IWindow> window)
+    public ContextProvider(IRouteContextResolver resolver, IWindowProvider windowProvider)
     {
         _resolver = resolver;
-        _window = window;
+        _windowProvider = windowProvider;
     }
 
     /// <inheritdoc />
     public IRouteContext GetContext(IContextRequest request)
     {
-        INavigationFrame rootFrame = GetRootFrame();
+        IWindow window = GetWindow(request.ScopeKey);
 
-        INavigationFrame? frame = rootFrame.FindNestedFrame(request.RequiredContextKey);
+        window.Activate();
+
+        INavigationFrame rootFrame = window.GetRootFrame();
+
+        INavigationFrame? frame = rootFrame.FindNestedFrame(request.ContextKey);
 
         if (frame is null)
         {
-            bool isNotFound = request.IsRequiredRootContext == false && request.IsRequiredSpecifiedContext;
+            bool isNotFound = request.IsRootContext == false && request.IsSpecifiedContext;
 
             if (isNotFound)
             {
-                throw new ContextNotFoundException(request.RequiredContextKey, 
-                    $"Не удалось найти контекст по ключу {request.RequiredContextKey}.");
+                throw new ContextNotFoundException(request.ContextKey, 
+                    $"Не удалось найти контекст по ключу {request.ContextKey}.");
             }
 
             return _resolver.Resolve(rootFrame);
@@ -39,5 +43,5 @@ public class ContextProvider : IContextProvider
         return _resolver.Resolve(frame);
     }
 
-    private INavigationFrame GetRootFrame() => _window.Value.GetRootFrame();
+    private IWindow GetWindow(Key key) => _windowProvider.GetWindow(key);
 }

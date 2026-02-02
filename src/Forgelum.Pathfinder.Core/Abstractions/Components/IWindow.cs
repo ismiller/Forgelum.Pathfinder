@@ -5,4 +5,6 @@ public interface IWindow
     void Attach<T>(T element);
 
     INavigationFrame GetRootFrame();
+
+    void Activate();
 }

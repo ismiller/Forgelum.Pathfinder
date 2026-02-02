@@ -1,0 +1,36 @@
+﻿using Forgelum.Pathfinder.Core.Abstractions;
+using Forgelum.Pathfinder.Core.Components;
+using Forgelum.Pathfinder.Wpf.Options;
+
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Forgelum.Pathfinder.Wpf.Builders;
+
+internal class WindowRegistrar : IWindowRegistrar
+{
+    private readonly WindowOptions _options;
+
+    internal WindowRegistrar(WindowOptions options)
+    {
+        _options = options;
+        Key = new Key();
+    }
+
+    public Key Key { get; private set; }
+
+    public IServiceCollection Build(IServiceCollection parameter)
+    {
+        parameter.Configure<WindowOptions>(Key.Value, o =>
+        {
+            o.Width = _options.Width;
+            o.Height = _options.Height;
+            o.Title = _options.Title;
+            o.MinWidth = _options.MinWidth;
+            o.MinHeight = _options.MinHeight; 
+            o.ExtendsContentIntoTitleBar = _options.ExtendsContentIntoTitleBar;
+        });
+
+        return parameter;
+    }
+
+}

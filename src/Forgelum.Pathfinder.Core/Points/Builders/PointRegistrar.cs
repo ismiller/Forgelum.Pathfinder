@@ -11,18 +11,18 @@ namespace Forgelum.Pathfinder.Core.Points.Builders;
 internal class PointRegistrar : IPointRegistrar, IBuild<IServiceCollection, IPoint>
 {
     private readonly bool _isExecuteInRoot = false;
-    private readonly ContextKey _requiredContextKey;
+    private readonly Key _requiredContextKey;
     private IFrameOptions? _frameOptions = null;
     private bool _isStartupScheme = false;
     private Type? _viewModelType = default;
     private Type? _viewType = default;
     private IViewModelRegistrar? _registrar;
 
-    public PointRegistrar(ContextKey contextKey) : this(contextKey, false) { }
+    public PointRegistrar(Key contextKey) : this(contextKey, false) { }
 
     public PointRegistrar() : this(new(), true) { }
 
-    private PointRegistrar(ContextKey contextKey, bool isExecuteInRoot)
+    private PointRegistrar(Key contextKey, bool isExecuteInRoot)
     {
         _requiredContextKey = contextKey;
         _isExecuteInRoot = isExecuteInRoot;
@@ -39,10 +39,10 @@ internal class PointRegistrar : IPointRegistrar, IBuild<IServiceCollection, IPoi
             FrameOptions = _frameOptions,
             RequiredContextKey = _requiredContextKey,
             IsRequiredRootContext = _isExecuteInRoot,
-            IsStrartupPoint = _isStartupScheme
+            IsStartupPoint = _isStartupScheme
         };
 
-        if (_registrar != null)
+        if (_registrar is not null)
             (_registrar as IBuild<IServiceCollection, IServiceCollection>)?.Build(services);
 
         return new Point(_viewModelType, _viewType, options);
@@ -84,7 +84,7 @@ internal class PointRegistrar : IPointRegistrar, IBuild<IServiceCollection, IPoi
 
         _viewModelType = viewModelType;
 
-        _registrar = new ViewModelRegistrar(viewModelType, this);
+        _registrar = new ViewModelRegistrar(viewModelType);
 
         viewModelRegistrar.Invoke(_registrar);
 

@@ -10,7 +10,7 @@ public class RouteContextResolver : IRouteContextResolver
 {
     private readonly ILogger<RouteContextResolver> _logger;
 
-    private readonly Dictionary<ContextKey, IRouteContext> _contextCache;
+    private readonly Dictionary<Key, IRouteContext> _contextCache;
 
     public RouteContextResolver(ILogger<RouteContextResolver> logger)
     {
@@ -21,7 +21,7 @@ public class RouteContextResolver : IRouteContextResolver
     /// <inheritdoc />
     public IRouteContext Resolve(INavigationFrame frame)
     {
-        ContextKey key = frame.ContextKey;
+        Key key = frame.ContextKey;
         IRouteContext? context = ScanCache(key);
 
         if (context is null)
@@ -33,21 +33,21 @@ public class RouteContextResolver : IRouteContextResolver
         return context!;
     }
 
-    private IRouteContext? ScanCache(ContextKey key)
+    private IRouteContext? ScanCache(Key key)
     {
         bool exist = _contextCache.TryGetValue(key, out IRouteContext? context);
 
         _logger.WriteIf(exist,
-            l => l.LogDebug("Запрашиваемый контекст {ContexxtKey} найден в кеше", key),
-            l => l.LogDebug("Запрашиваемый контекст {ContexxtKey} не найден в кеше", key));
+            l => l.LogDebug("Запрашиваемый контекст {ContextKey} найден в кеше", key),
+            l => l.LogDebug("Запрашиваемый контекст {ContextKey} не найден в кеше", key));
 
         if (context is not null && context.IsActive == false)
         {
-            _logger.LogDebug("Запрашиваемый контекст {ContexxtKey} не активен", key);
+            _logger.LogDebug("Запрашиваемый контекст {ContextKey} не активен", key);
 
             _contextCache.Remove(key);
 
-            _logger.LogTrace("Контекст {ContexxtKey} удален из кеша.", key);
+            _logger.LogTrace("Контекст {ContextKey} удален из кеша.", key);
 
             return null;
         }

@@ -10,13 +10,13 @@ internal class PointBinder : IPointBinder, IBuild<IServiceCollection, IEnumerabl
 {
     private readonly List<IPointRegistrar> _registrars;
     private readonly bool _isExecuteInRoot = false;
-    private readonly ContextKey _requiredContextKey;
+    private readonly Key _requiredContextKey;
 
-    public PointBinder(ContextKey contextKey) : this(contextKey, false) { }
+    public PointBinder(Key contextKey) : this(contextKey, false) { }
 
     public PointBinder() : this(new(), true) { }
 
-    private PointBinder(ContextKey contextKey, bool isExecuteInRoot)
+    private PointBinder(Key contextKey, bool isExecuteInRoot)
     {
         _requiredContextKey = contextKey;
         _isExecuteInRoot = isExecuteInRoot;

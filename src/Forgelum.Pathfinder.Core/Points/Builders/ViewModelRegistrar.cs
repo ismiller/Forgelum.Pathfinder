@@ -11,12 +11,10 @@ internal class ViewModelRegistrar : IViewModelRegistrar, IBuild<IServiceCollecti
     private string? _serviceKey;
     private ServiceLifetime _lifetime = ServiceLifetime.Singleton;
     private readonly Type _viewModelType;
-    private readonly IPointRegistrar _blank;
 
-    internal ViewModelRegistrar(Type viewModelType, IPointRegistrar blank)
+    internal ViewModelRegistrar(Type viewModelType)
     {
         _viewModelType = viewModelType;
-        _blank = blank;
     }
 
     public IViewModelRegistrar WithKey(string key)

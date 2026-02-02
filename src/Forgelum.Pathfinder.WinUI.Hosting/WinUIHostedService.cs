@@ -1,6 +1,8 @@
 ﻿using Forgelum.Pathfinder.Core.Abstractions;
 using Forgelum.Pathfinder.Core.Abstractions.Points;
 using Forgelum.Pathfinder.Core.Exceptions;
+using Forgelum.Pathfinder.Core.Points.Models;
+
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Dispatching;
@@ -17,13 +19,13 @@ public class WinUIHostedService<TApplication> : IHostedService, IDisposable
 {
     private readonly IHostApplicationLifetime _hostApplicationLifetime;
     private readonly INavigationManager _navigationManager;
-    private readonly IPointMap _points;
+    private readonly IPointProvider _points;
     private readonly ILogger _logger;
 
     public WinUIHostedService(
         IHostApplicationLifetime hostApplicationLifetime,
         INavigationManager navigationManager,
-        IPointMap points,
+        IPointProvider points,
         ILogger<WinUIHostedService<TApplication>> logger)
     {
         _hostApplicationLifetime = hostApplicationLifetime;
@@ -58,11 +60,8 @@ public class WinUIHostedService<TApplication> : IHostedService, IDisposable
                 var app = new TApplication();
                 app.UnhandledException += App_UnhandledException;
 
-                IPoint? endpoint = _points.FirstOrDefault(s => s.Options.IsStrartupPoint);
-                if (endpoint is null)
-                    throw new PointNotFoundException("Не найден маршрут для первичной навигации.");
-
-                _navigationManager.NavigateTo(endpoint.ViewModelType, default);
+                PointScope endpoint = _points.GetStartupPoint();
+                _navigationManager.NavigateTo(endpoint.SourcePoint.ViewModelType, default);
             }
             catch (Exception ex)
             {

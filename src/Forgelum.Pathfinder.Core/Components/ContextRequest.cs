@@ -6,11 +6,14 @@ namespace Forgelum.Pathfinder.Core.Components;
 public class ContextRequest : IContextRequest
 {
     /// <inheritdoc />
-    public ContextKey RequiredContextKey { get; set; }
+    public Key ContextKey { get; set; }
 
     /// <inheritdoc />
-    public bool IsRequiredSpecifiedContext { get; set; }
+    public Key ScopeKey { get; set; }
 
     /// <inheritdoc />
-    public bool IsRequiredRootContext { get; set; }
+    public bool IsSpecifiedContext { get; set; }
+
+    /// <inheritdoc />
+    public bool IsRootContext { get; set; }
 }

@@ -4,9 +4,11 @@ namespace Forgelum.Pathfinder.Core.Abstractions.Context;
 
 public interface IContextRequest
 {
-    ContextKey RequiredContextKey { get; }
+    Key ContextKey { get; }
 
-    bool IsRequiredSpecifiedContext { get; }
+    Key ScopeKey { get; }
 
-    bool IsRequiredRootContext { get; }
+    bool IsSpecifiedContext { get; }
+
+    bool IsRootContext { get; }
 }

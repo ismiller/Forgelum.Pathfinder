@@ -39,24 +39,24 @@ public class NavigationManager : INavigationManager
     public void NavigateTo(Type viewModelType, INavigationMessage? message)
     {
         IPointRequest pointRequest = new PointRequest(viewModelType);
-        IPoint? requiredPoint = _endpointProvider.GetPoint(pointRequest);
+        PointScope? requiredPoint = _endpointProvider.GetPoint(pointRequest);
 
         //TODO: 17.05.25 - сделать проверку в методе GetPoint
         ArgumentNullException.ThrowIfNull(requiredPoint, nameof(requiredPoint));
 
-        IContextRequest contextRequest = BuildContextRequest(requiredPoint.Options);
+        IContextRequest contextRequest = BuildContextRequest(requiredPoint);
         IRouteContext context = _contextProvider.GetContext(contextRequest);
 
         object viewModel = GetViewModel(viewModelType);
 
         if (viewModel is INavigatable navigatable)
         {
-            IPointExecuteRequest executeRequest = BuildEndpointExecuteRequest(requiredPoint, navigatable, message);
+            IPointExecuteRequest executeRequest = BuildEndpointExecuteRequest(requiredPoint.SourcePoint, navigatable, message);
             IMoveToPointResult result = context.MoveToEndpoint(executeRequest);
 
             if (result.IsSuccess)
             {
-                IPointOptions options = requiredPoint.Options;
+                IPointOptions options = requiredPoint.SourcePoint.Options;
 
                 NavigationEventArgs eventArgs = BuildNavigationArgs();
                 Navigated?.Invoke(this, eventArgs);
@@ -68,24 +68,24 @@ public class NavigationManager : INavigationManager
     public void NavigateTo(Type viewModelType, string routeKey, INavigationMessage? message)
     {
         IPointRequest endpointRequest = new PointRequest(viewModelType);
-        IPoint? requiredPoint = _endpointProvider.GetPoint(endpointRequest);
+        PointScope? requiredPoint = _endpointProvider.GetPoint(endpointRequest);
 
         //TODO: 17.05.25 - сделать проверку в методе GetPoint
         ArgumentNullException.ThrowIfNull(requiredPoint, nameof(requiredPoint));
 
-        IContextRequest contextRequest = BuildContextRequest(requiredPoint.Options);
+        IContextRequest contextRequest = BuildContextRequest(requiredPoint);
         IRouteContext context = _contextProvider.GetContext(contextRequest);
 
         object viewModel = GetViewModel(viewModelType, routeKey);
 
         if (viewModel is INavigatable navigatable)
         {
-            IPointExecuteRequest executeRequest = BuildEndpointExecuteRequest(requiredPoint, navigatable, message);
+            IPointExecuteRequest executeRequest = BuildEndpointExecuteRequest(requiredPoint.SourcePoint, navigatable, message);
             IMoveToPointResult result = context.MoveToEndpoint(executeRequest);
 
             if (result.IsSuccess)
             {
-                IPointOptions options = requiredPoint.Options;
+                IPointOptions options = requiredPoint.SourcePoint.Options;
 
                 NavigationEventArgs eventArgs = BuildNavigationArgs();
                 Navigated?.Invoke(this, eventArgs);
@@ -97,13 +97,15 @@ public class NavigationManager : INavigationManager
 
     protected virtual object GetViewModel(Type viewModelType, string key) => ServiceProvider.GetRequiredKeyedService(viewModelType, key);
 
-    private IContextRequest BuildContextRequest(IPointOptions options)
+    private IContextRequest BuildContextRequest(PointScope scope)
     {
+        IPointOptions options = scope.SourcePoint.Options;
         return new ContextRequest
         {
-            RequiredContextKey = string.IsNullOrEmpty(options.RequiredContextKey) ? string.Empty : options.RequiredContextKey,
-            IsRequiredSpecifiedContext = options.IsRequiredSpecifiedContext,
-            IsRequiredRootContext = options.IsRequiredRootContext
+            ContextKey = string.IsNullOrEmpty(options.RequiredContextKey) ? string.Empty : options.RequiredContextKey,
+            IsSpecifiedContext = options.IsRequiredSpecifiedContext,
+            IsRootContext = options.IsRequiredRootContext,
+            ScopeKey = scope.Scope
         };
     }
 

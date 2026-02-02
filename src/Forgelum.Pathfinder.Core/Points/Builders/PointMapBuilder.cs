@@ -10,11 +10,16 @@ namespace Forgelum.Pathfinder.Core.Points.Builders;
 internal class PointMapBuilder : IPointMapBuilder, IBuild<IServiceCollection, IPointMap>
 {
     private readonly List<IPointBinder> _binders;
+    private readonly Key _windowKey;
 
-    public PointMapBuilder() => _binders = [];
+    public PointMapBuilder(Key targetWindow)
+    {
+        _binders = [];
+        _windowKey = targetWindow;
+    }
 
     ///<inheritdoc />
-    public IPointMapBuilder AttachSchemeToContext(ContextKey contextKey, Action<IPointBinder> pointBinder)
+    public IPointMapBuilder AttachSchemeToContext(Key contextKey, Action<IPointBinder> pointBinder)
     {
         ArgumentNullException.ThrowIfNull(pointBinder, nameof(pointBinder));
 
@@ -42,7 +47,7 @@ internal class PointMapBuilder : IPointMapBuilder, IBuild<IServiceCollection, IP
     ///<inheritdoc />
     public IPointMap Build(IServiceCollection services)
     {
-        IPointMap points = new PointMap();
+        IPointMap points = new PointMap(_windowKey);
 
         foreach(IPointBinder binder in _binders)
             if (binder is IBuild<IServiceCollection, IEnumerable<IPoint>> buider)

@@ -1,8 +1,12 @@
-﻿using Forgelum.Pathfinder.Core.Abstractions.Components;
+﻿using System.Windows;
+
+using Forgelum.Pathfinder.Core;
+using Forgelum.Pathfinder.Core.Abstractions.Components;
+using Forgelum.Pathfinder.Core.Components;
 using Forgelum.Pathfinder.Wpf.Components;
 using Forgelum.Pathfinder.Wpf.Options;
+
 using Microsoft.Extensions.Options;
-using System.Windows;
 
 namespace Forgelum.Pathfinder.Wpf;
 
@@ -10,12 +14,20 @@ public class PathfinderWindow : IWindow
 {
     private readonly Window _instance;
     private readonly WindowOptions _options;
+    private readonly Key _scope;
 
     public PathfinderWindow(IOptions<WindowOptions> options)
+        : this(options.Value, new()) { }
+
+    public PathfinderWindow(WindowOptions options, Key scopeKey)
     {
         _options = options.Value;
         _instance = Instance(_options);
+        _scope = scopeKey;
     }
+
+    public event EventHandler<WindowEventArgs>? Activated;
+    public event EventHandler<WindowEventArgs>? Closed;
 
     public void Attach<T>(T attachElement)
     {
@@ -24,9 +36,12 @@ public class PathfinderWindow : IWindow
 
     public INavigationFrame GetRootFrame() => (INavigationFrame)_instance.Content!;
 
-    private static Window Instance(WindowOptions options)
+    private Window Instance(WindowOptions options)
     {
-        PathfinderFrame frame = new();
+        PathfinderFrame frame = new()
+        {
+            ContextKey = new Key()
+        };
 
         Window window = new()
         {
@@ -35,16 +50,31 @@ public class PathfinderWindow : IWindow
             Height = options.Height,
             MinHeight = options.MinHeight,
             MinWidth = options.MinWidth,
-            WindowStartupLocation = WindowStartupLocation.Manual,
+            WindowStartupLocation = WindowStartupLocation.CenterScreen,
             Left = 100,
             Top = 100,
             Content = frame
         };
 
-        window.Show();
+        if (options.ExtendsContentIntoTitleBar)
+            window.WindowStyle = WindowStyle.None;
+
+        if (options.DisableResize)
+            window.ResizeMode = ResizeMode.NoResize;
+
+        window.Activated += Window_Activated;
+        window.Closed += Window_Closed;
 
         return window;
     }
+
+    public void Activate() => _instance.Show();
+
+    private void Window_Activated(object? sender, EventArgs e) => 
+        Activated?.Invoke(sender, new WindowEventArgs(_scope));
+
+    private void Window_Closed(object? sender, EventArgs e) => 
+        Closed?.Invoke(sender, new WindowEventArgs(_scope));
 }
 
 

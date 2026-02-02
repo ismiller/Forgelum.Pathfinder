@@ -13,7 +13,7 @@ namespace Forgelum.Pathfinder.Wpf.Components;
 public class PathfinderFrame : Frame, INavigationFrame
 {
     public static DependencyProperty ContextKeyProperty = DependencyPropertyCreator
-        .Register<string, PathfinderFrame>(nameof(ContextKey), new ContextKey());
+        .Register<string, PathfinderFrame>(nameof(ContextKey), new Key());
 
     /// <inheritdoc />
     public string ContextKey
@@ -27,6 +27,7 @@ public class PathfinderFrame : Frame, INavigationFrame
     public PathfinderFrame() : base()
     {
         Unloaded += AstrolabeFrame_Unloaded;
+        NavigationUIVisibility = System.Windows.Navigation.NavigationUIVisibility.Hidden;
     }
 
     private void AstrolabeFrame_Unloaded(object sender, RoutedEventArgs e)

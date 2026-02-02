@@ -15,6 +15,7 @@ public class PathfinderPage : Page, INavigationPage, IDisposable
 
     protected PathfinderPage()
     {
+        ShowsNavigationUI = false;
         var observer = new ViewObserver();
         _observerCaller = observer;
         _observer = observer;
