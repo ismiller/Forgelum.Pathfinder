@@ -10,10 +10,12 @@ internal class WindowRegistrar : IWindowRegistrar
 {
     private readonly WindowOptions _options;
 
-    internal WindowRegistrar(WindowOptions options)
+    internal WindowRegistrar(WindowOptions options) : this(options, new Key()) { }
+
+    internal WindowRegistrar(WindowOptions options, Key key)
     {
         _options = options;
-        Key = new Key();
+        Key = key;
     }
 
     public Key Key {  get; private set; }

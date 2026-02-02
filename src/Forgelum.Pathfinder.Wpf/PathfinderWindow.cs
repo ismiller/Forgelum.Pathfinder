@@ -68,7 +68,8 @@ public class PathfinderWindow : IWindow
         return window;
     }
 
-    public void Activate() => _instance.Show();
+    public void Show() => _instance.Show();
+    public void Close() => _instance.Close();
 
     private void Window_Activated(object? sender, EventArgs e) => 
         Activated?.Invoke(sender, new WindowEventArgs(_scope));

@@ -6,5 +6,6 @@ public interface IWindow
 
     INavigationFrame GetRootFrame();
 
-    void Activate();
+    void Show();
+    void Close();
 }

@@ -21,7 +21,7 @@ public class ContextProvider : IContextProvider
     {
         IWindow window = GetWindow(request.ScopeKey);
 
-        window.Activate();
+        window.Show();
 
         INavigationFrame rootFrame = window.GetRootFrame();
 

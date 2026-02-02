@@ -62,7 +62,8 @@ public class PathfinderWindow : IWindow
         return xamlWindow;
     }
 
-    public void Activate() => _instance.Activate();
+    public void Show() => _instance.Activate();
+    public void Close() => _instance.Close();
 
     private void Window_Activated(object sender, AppWindow.WindowActivatedEventArgs args)
         => Activated?.Invoke(sender, new WindowEventArgs(_scope));
