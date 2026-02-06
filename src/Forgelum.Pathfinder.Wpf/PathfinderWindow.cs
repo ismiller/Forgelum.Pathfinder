@@ -29,6 +29,8 @@ public class PathfinderWindow : IWindow
     public event EventHandler<WindowEventArgs>? Activated;
     public event EventHandler<WindowEventArgs>? Closed;
 
+    public Key Scope => _scope;
+
     public void Attach<T>(T attachElement)
     {
         throw new NotImplementedException();
@@ -51,6 +53,7 @@ public class PathfinderWindow : IWindow
             MinHeight = options.MinHeight,
             MinWidth = options.MinWidth,
             WindowStartupLocation = WindowStartupLocation.CenterScreen,
+            AllowsTransparency = options.Transparent,
             Left = 100,
             Top = 100,
             Content = frame

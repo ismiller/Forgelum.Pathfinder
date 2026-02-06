@@ -19,7 +19,7 @@
 
   <PropertyGroup>
 	  <PackageId>Forgelum.Pathfinder.Wpf</PackageId>
-	  <Version>0.1.0-rc9</Version>
+	  <Version>0.1.0-rc15</Version>
 	  <Authors>I.Miller</Authors>
 	  <Company>Forgelum</Company>
 	  <Product>Pathfinder.Wpf</Product>

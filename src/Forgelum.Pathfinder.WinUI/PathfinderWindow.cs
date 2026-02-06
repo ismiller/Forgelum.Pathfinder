@@ -33,6 +33,8 @@ public class PathfinderWindow : IWindow
     public event EventHandler<WindowEventArgs>? Activated;
     public event EventHandler<WindowEventArgs>? Closed;
 
+    public Key Scope => _scope;
+
     public void Attach<T>(T attachElement)
     {
         nint hwnd = WindowNative.GetWindowHandle(_instance);

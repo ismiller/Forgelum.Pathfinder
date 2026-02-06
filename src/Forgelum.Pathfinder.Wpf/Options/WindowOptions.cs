@@ -12,6 +12,7 @@ public class WindowOptions : IOptions<WindowOptions>
     public int MaxWidth { get; set; }
     public int MaxHeight { get; set; }
     public bool ExtendsContentIntoTitleBar { get; set; }
+    public bool Transparent { get; set; }
     public bool DisableResize { get; set; }
 
     public WindowOptions Value => this;

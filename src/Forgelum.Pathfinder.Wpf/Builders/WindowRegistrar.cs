@@ -20,6 +20,10 @@ internal class WindowRegistrar : IWindowRegistrar
 
     public Key Key { get; private set; }
 
+    public bool Primary { get; set; }
+
+    public bool UniqueInstance { get; set; }
+
     public IServiceCollection Build(IServiceCollection parameter)
     {
         parameter.Configure<WindowOptions>(Key.Value, o =>
@@ -28,11 +32,12 @@ internal class WindowRegistrar : IWindowRegistrar
             o.Height = _options.Height;
             o.Title = _options.Title;
             o.MinWidth = _options.MinWidth;
-            o.MinHeight = _options.MinHeight; 
+            o.MinHeight = _options.MinHeight;
+            o.DisableResize = _options.DisableResize;
+            o.Transparent = _options.Transparent;
             o.ExtendsContentIntoTitleBar = _options.ExtendsContentIntoTitleBar;
         });
 
         return parameter;
     }
-
 }

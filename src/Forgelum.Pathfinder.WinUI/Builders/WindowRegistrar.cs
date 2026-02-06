@@ -18,7 +18,11 @@ internal class WindowRegistrar : IWindowRegistrar
         Key = key;
     }
 
-    public Key Key {  get; private set; }
+    public Key Key { get; private set; }
+
+    public bool Primary { get; set; }
+
+    public bool UniqueInstance { get; set; }
 
     public IServiceCollection Build(IServiceCollection parameter)
     {

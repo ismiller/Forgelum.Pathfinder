@@ -15,7 +15,7 @@
 
 	<PropertyGroup>
 		<PackageId>Forgelum.Pathfinder.Extension</PackageId>
-		<Version>0.1.0-rc7</Version>
+		<Version>0.1.0-rc11</Version>
 		<Authors>I.Miller</Authors>
 		<Company>Forgelum</Company>
 		<Product>Pathfinder.Extension</Product>
