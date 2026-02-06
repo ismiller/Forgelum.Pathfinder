@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Forgelum.Pathfinder.Core.Points.Builders;
 
-internal class ViewModelRegistrar : IViewModelRegistrar, IBuild<IServiceCollection, IServiceCollection>
+internal class ViewModelRegistrar : IViewModelRegistrar, IBuild<ServiceDescriptor>
 {
     private string? _serviceKey;
     private ServiceLifetime _lifetime = ServiceLifetime.Singleton;
@@ -17,6 +17,7 @@ internal class ViewModelRegistrar : IViewModelRegistrar, IBuild<IServiceCollecti
         _viewModelType = viewModelType;
     }
 
+    ///<inheritdoc />
     public IViewModelRegistrar WithKey(string key)
     {
         ArgumentNullException.ThrowIfNullOrWhiteSpace(key, nameof(key));
@@ -26,21 +27,22 @@ internal class ViewModelRegistrar : IViewModelRegistrar, IBuild<IServiceCollecti
         return this;
     }
 
+    ///<inheritdoc />
     public IViewModelRegistrar AsScoped() => SetLifeTime(ServiceLifetime.Scoped);
 
+    ///<inheritdoc />
     public IViewModelRegistrar AsSingleton() => SetLifeTime(ServiceLifetime.Singleton);
 
+    ///<inheritdoc />
     public IViewModelRegistrar AsTransient() => SetLifeTime(ServiceLifetime.Transient);
 
     ///<inheritdoc />
-    public IServiceCollection Build(IServiceCollection service)
+    public ServiceDescriptor Build()
     {
         if (_serviceKey is null)
-            service.Add(new ServiceDescriptor(_viewModelType, _viewModelType, _lifetime));
-        
-        service.Add(new ServiceDescriptor(_viewModelType, _serviceKey, _viewModelType, _lifetime));
+            return new ServiceDescriptor(_viewModelType, _viewModelType, _lifetime);
 
-        return service;
+        return new ServiceDescriptor(_viewModelType, _serviceKey, _viewModelType, _lifetime);
     }
 
     private IViewModelRegistrar SetLifeTime(ServiceLifetime lifetime)

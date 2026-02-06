@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+
 using Forgelum.Pathfinder.Core.Abstractions.Points;
 using Forgelum.Pathfinder.Core.Components;
 
@@ -8,7 +10,7 @@ namespace Forgelum.Pathfinder.Core.Points;
 
 internal sealed class PointMap : IPointMap
 {
-    private readonly Dictionary<string, IPoint> _endpoints;
+    private readonly List<KeyValuePair<string, IPoint>> _endpoints;
     private readonly Key _scopeKey;
 
     public PointMap(Key scope)
@@ -22,34 +24,30 @@ internal sealed class PointMap : IPointMap
     /// <inheritdoc />
     public IEnumerator<IPoint> GetEnumerator()
     {
-        return _endpoints.Values.GetEnumerator();
+        return _endpoints.Select(p => p.Value).GetEnumerator();
     }
 
     /// <inheritdoc />
     IEnumerator IEnumerable.GetEnumerator()
     {
-        return _endpoints.Values.GetEnumerator();
+        return _endpoints.Select(p => p.Value).GetEnumerator();
     }
 
     public void RegisterPoint(IPoint endpoint)
     {
         string key = endpoint.ViewModelType.FullName!;
-        _endpoints.Add(key, endpoint);
+
+        _endpoints.Add(new KeyValuePair<string, IPoint>(key, endpoint));
     }
 
     /// <inheritdoc />
-    public bool TryGetPoint(Type viewModelType, out IPoint? endpoint)
+    public bool TryGetPoint(Type viewModelType, out List<IPoint> endpoint)
     {
-        endpoint = default;
         ArgumentNullException.ThrowIfNull(viewModelType, nameof(viewModelType));
         string key = viewModelType.FullName!;
-        if (_endpoints.TryGetValue(key, out IPoint? concreteScheme))
-        {
-            endpoint = concreteScheme;
 
-            return true;
-        }
+        endpoint = [.. _endpoints.Where(p => p.Key == key).Select(p => p.Value)];
 
-        return false;
+        return endpoint.Count > 0;
     }
 }

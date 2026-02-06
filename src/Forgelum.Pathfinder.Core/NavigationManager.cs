@@ -67,7 +67,7 @@ public class NavigationManager : INavigationManager
     /// <inheritdoc />
     public void NavigateTo(Type viewModelType, string routeKey, INavigationMessage? message)
     {
-        IPointRequest endpointRequest = new PointRequest(viewModelType);
+        IPointRequest endpointRequest = new PointRequest(viewModelType, routeKey);
         PointScope? requiredPoint = _endpointProvider.GetPoint(endpointRequest);
 
         //TODO: 17.05.25 - сделать проверку в методе GetPoint

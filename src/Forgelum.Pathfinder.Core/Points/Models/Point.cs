@@ -12,15 +12,19 @@ internal sealed class Point : IPoint
     /// <inheritdoc />
     public Type ViewModelType { get; } = null!;
 
+    public string? ViewModelKey { get; }
+
     /// <inheritdoc />
     public Type ViewType { get; } = null!;
 
+    public Point(Type viewModelType, string viewModelKey, Type viewType, IPointOptions options)
+        : this (viewModelType, viewType, options)
+    {
+        ViewModelKey = viewModelKey;
+    }
+
     public Point(Type viewModelType, Type viewType, IPointOptions options)
     {
-        ArgumentNullException.ThrowIfNull(viewModelType, nameof(viewModelType));
-        ArgumentNullException.ThrowIfNull(viewType, nameof(viewType));
-        ArgumentNullException.ThrowIfNull(options, nameof(options));
-
         ViewModelType = viewModelType;
         ViewType = viewType;
         Options = options;

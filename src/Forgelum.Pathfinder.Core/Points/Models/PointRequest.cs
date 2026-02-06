@@ -9,10 +9,15 @@ public class PointRequest : IPointRequest
     /// <inheritdoc />
     public Type RequiredViewModelType { get; }
 
+    public string? ViewModelKey { get; }
+
+    public PointRequest(Type viewModelType, string key) : this(viewModelType)
+    {
+        ViewModelKey = key;
+    }
+
     public PointRequest(Type viewModelType)
     {
-        ArgumentNullException.ThrowIfNull(viewModelType, nameof(viewModelType));
-
         RequiredViewModelType = viewModelType;
     }
 }

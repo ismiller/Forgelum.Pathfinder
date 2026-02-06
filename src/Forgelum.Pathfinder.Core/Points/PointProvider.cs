@@ -40,7 +40,11 @@ internal class PointProvider : IPointProvider
     /// <inheritdoc />
     public PointScope? GetPoint(IPointRequest request)
     {
-        bool isSuccess = TryGetPoint(request.RequiredViewModelType, out PointScope? point);
+        string key = request.RequiredViewModelType.FullName!;
+        if (!string.IsNullOrEmpty(request.ViewModelKey))
+            key = string.Format("{0}.{1}", key, request.ViewModelKey);
+
+        bool isSuccess = TryGetPoint(key, out PointScope? point);
         if (isSuccess) return point;
 
         return default;
@@ -53,20 +57,18 @@ internal class PointProvider : IPointProvider
         PointScope pointScope = new(endpoint, scopeKey);
 
         string key = endpoint.ViewModelType.FullName!;
+        if (!string.IsNullOrEmpty(endpoint.ViewModelKey))
+            key = string.Format("{0}.{1}", key, endpoint.ViewModelKey);
 
-        _points.Add(key, pointScope);
+        _points.TryAdd(key, pointScope);
 
         return pointScope;
     }
 
     /// <inheritdoc />
-    private bool TryGetPoint(Type viewModelType, out PointScope? point)
+    private bool TryGetPoint(string key, out PointScope? point)
     {
         point = default;
-
-        ArgumentNullException.ThrowIfNull(viewModelType, nameof(viewModelType));
-
-        string key = viewModelType.FullName!;
 
         if (_points.TryGetValue(key, out PointScope? concreteScheme))
         {

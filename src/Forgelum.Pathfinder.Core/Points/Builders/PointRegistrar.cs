@@ -29,26 +29,6 @@ internal class PointRegistrar : IPointRegistrar, IBuild<IServiceCollection, IPoi
     }
 
     ///<inheritdoc />
-    public IPoint Build(IServiceCollection services)
-    {
-        ArgumentNullException.ThrowIfNull(_viewModelType);
-        ArgumentNullException.ThrowIfNull(_viewType);
-
-        IPointOptions options = new PointOptions()
-        {
-            FrameOptions = _frameOptions,
-            RequiredContextKey = _requiredContextKey,
-            IsRequiredRootContext = _isExecuteInRoot,
-            IsStartupPoint = _isStartupScheme
-        };
-
-        if (_registrar is not null)
-            (_registrar as IBuild<IServiceCollection, IServiceCollection>)?.Build(services);
-
-        return new Point(_viewModelType, _viewType, options);
-    }
-
-    ///<inheritdoc />
     public IPointRegistrar AsStartup()
     {
         _isStartupScheme = true;
@@ -89,5 +69,35 @@ internal class PointRegistrar : IPointRegistrar, IBuild<IServiceCollection, IPoi
         viewModelRegistrar.Invoke(_registrar);
 
         return this;
+    }
+
+    ///<inheritdoc />
+    public IPoint Build(IServiceCollection services)
+    {
+        ArgumentNullException.ThrowIfNull(_viewModelType);
+        ArgumentNullException.ThrowIfNull(_viewType);
+
+        IPointOptions options = new PointOptions()
+        {
+            FrameOptions = _frameOptions,
+            RequiredContextKey = _requiredContextKey,
+            IsRequiredRootContext = _isExecuteInRoot,
+            IsStartupPoint = _isStartupScheme
+        };
+
+        if (_registrar is not null)
+        {
+            ServiceDescriptor? descriptor = (_registrar as IBuild<ServiceDescriptor>)?.Build();
+            if (descriptor is not null)
+            {
+                services.Add(descriptor);
+
+                if (descriptor.IsKeyedService && descriptor.ServiceKey is string key)
+                    return new Point(_viewModelType, key, _viewType, options);
+
+            }
+        }
+
+        return new Point(_viewModelType, _viewType, options);
     }
 }

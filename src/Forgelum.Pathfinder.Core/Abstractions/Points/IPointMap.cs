@@ -9,7 +9,7 @@ public interface IPointMap : IEnumerable<IPoint>
 {
     Key ScopeKey { get; }
 
-    bool TryGetPoint(Type viewModelType, out IPoint? point);
+    bool TryGetPoint(Type viewModelType, out List<IPoint> endpoint);
 
     void RegisterPoint(IPoint point);
 }

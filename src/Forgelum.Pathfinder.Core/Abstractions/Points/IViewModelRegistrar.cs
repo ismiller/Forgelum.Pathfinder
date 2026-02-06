@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Forgelum.Pathfinder.Core.Abstractions.Points;
+﻿namespace Forgelum.Pathfinder.Core.Abstractions.Points;
 
 public interface IViewModelRegistrar
 {
