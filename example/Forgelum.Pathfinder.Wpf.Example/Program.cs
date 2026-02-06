@@ -23,7 +23,7 @@ public static class Program
             .UseWpfApp<App>()
             .ConfigureRoutes(routeMapBuilder =>
             {
-                routeMapBuilder.InWindow(o =>
+                routeMapBuilder.InPrimaryWindow(o =>
                     {
                         o.ExtendsContentIntoTitleBar = false;
                         o.Height = 800;
@@ -41,9 +41,8 @@ public static class Program
                                     .SetViewModel(typeof(ShelPresenter), registrar => registrar.AsSingleton());
                         });
 
-                routeMapBuilder.InWindow(Constants.SubWindowKey, o =>
+                routeMapBuilder.InMultipleWindow(Constants.SubWindowKey, o =>
                     {
-                        o.ExtendsContentIntoTitleBar = false;
                         o.Height = 200;
                         o.Width = 500;
                         o.MinWidth = 500;
